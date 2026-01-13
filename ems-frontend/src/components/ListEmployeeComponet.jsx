@@ -1,11 +1,14 @@
 import React, { useEffect, useState } from "react"
 import { listEmployees } from "../services/EmployeeService"
+import {useNavigate } from 'react-router-dom'
+
 
 const ListEmployeeComponet = () => {
 
 
 
 const [employees, setEmployees] = useState([])
+const navigatator = useNavigate();
 
 useEffect(() =>{
     listEmployees().then((response) =>{
@@ -17,18 +20,24 @@ useEffect(() =>{
 }, 
 [])
 
+function addNewEmployee(){
+    navigatator('/add-employee')
+}
+
   return (
-    <div className='container'>
+    <div align ='center'>
+        <page align = 'center'>
 
        <h2 className='text-center'>ListEmployeeComponet</h2> 
+       <button className='btn btn-primary mb-2' onClick={addNewEmployee}> Add Employee </button>
 
          <table className='table table-striped table-border'>
             <thead>
                 <tr>
-                    <th size={{ xs: 6, sm: 6, md: 6 }}>Empoyee ID</th>
-                    <th size={{ xs: 2, sm: 4, md: 4 }}>Empoyee FirstName</th>
-                    <th size={{ xs: 2, sm: 4, md: 4 }}>Empoyee LastName</th>
-                    <th size={{ xs: 2, sm: 4, md: 4 }}>Empoyee email Id</th>
+                    <th>Employee ID</th>
+                    <th>Employee FirstName</th>
+                    <th>Employee LastName</th>
+                    <th>Employee email Id</th>
                 </tr>
             </thead>
 
@@ -47,7 +56,7 @@ useEffect(() =>{
                 
             </tbody>
          </table>
-
+</page>
 
     </div>
   )
